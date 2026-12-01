@@ -7,7 +7,7 @@
 Нужны systemd, Python 3 и доступ к GitHub. В интерактивном терминале выполните:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/vaniley/zapret2-tui/v0.2.1/install.sh | sudo sh
+curl -fsSL https://raw.githubusercontent.com/vaniley/zapret2-tui/v0.2.2/install.sh | sudo sh
 ```
 
 Или скачайте [архив для Linux](https://github.com/vaniley/zapret2-tui/releases/latest/download/zapret2-tui-linux.tar.gz), распакуйте его и выполните `sudo ./install.sh`. Установщик открывает меню. Для первого запуска движка выберите **1. Установить zapret2**. Штатный установщик предложит настроить зависимости, скопировать файлы в `/opt/zapret2` и включить службу. Если движок уже настроен, переходите к наборам. Повторный запуск меню — `sudo zapret2-tui`.

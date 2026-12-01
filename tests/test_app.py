@@ -1,6 +1,7 @@
 import importlib.util
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 spec = importlib.util.spec_from_file_location('app', Path(__file__).resolve().parents[1] / 'zapret2-tui.py')
@@ -9,6 +10,11 @@ spec.loader.exec_module(app)
 
 
 class AppTests(unittest.TestCase):
+    def setUp(self):
+        backend = patch.object(app, 'WINDOWS', False)
+        backend.start()
+        self.addCleanup(backend.stop)
+
     def test_domain_validation(self):
         self.assertEqual(app.domain('Пример.РФ.'), 'xn--e1afmkfd.xn--p1ai')
         for value in ('https://example.com', 'a;touch x', '-bad.com', 'localhost'):

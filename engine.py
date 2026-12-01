@@ -74,7 +74,7 @@ def windows_args():
 
 
 def windows_validate(target, options):
-    subprocess.run([target / 'winws2.exe', '--dry-run', *windows_args(), *options],
+    subprocess.run([target / 'winws2.exe', '--dry-run', '--wf-dup-check=0', *windows_args(), *options],
                    cwd=target, check=True)
 
 

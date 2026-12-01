@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+/build/
+/dist/
+*.spec
+/zapret2-tui-*.tar.gz
+/zapret2-tui-*.zip

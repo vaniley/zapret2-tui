@@ -28,3 +28,11 @@ with tempfile.TemporaryDirectory(prefix='zapret2 smoke ') as temp:
     config = target / 'smoke.args'
     config.write_text(engine.windows_config(options) + '--dry-run\n', encoding='ascii')
     subprocess.run([target / 'winws2.exe', '@smoke.args'], cwd=target, check=True)
+    engine.TASK = 'zapret2-tui-ci'
+    engine.register_task(target)
+    try:
+        engine.win_task('Query', check=True)
+        engine.windows_autostart(False)
+        engine.windows_autostart(True)
+    finally:
+        subprocess.run(['schtasks.exe', '/Delete', '/TN', engine.TASK, '/F'], check=True)

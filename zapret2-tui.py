@@ -260,7 +260,8 @@ def main():
                     engine.win_task('End', capture_output=True)
                     engine.win_task('Run')
                 elif action in ('5', '6'):
-                    run(['schtasks.exe', '/Change', '/TN', engine.TASK, '/Enable' if action == '5' else '/Disable'])
+                    engine.windows_autostart(action == '5')
+                    print('Автозапуск ' + ('включён.' if action == '5' else 'отключён.'))
                 elif action in ('1', '2', '3'):
                     engine.win_task({'1': 'Query', '2': 'Run', '3': 'End'}[action])
             elif a == '5':

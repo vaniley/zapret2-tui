@@ -68,6 +68,18 @@ def win_task(action, **kwargs):
     return subprocess.run(['schtasks.exe', '/' + action, '/TN', TASK], **kwargs).returncode
 
 
+def windows_autostart(enabled):
+    # Disable only the boot trigger. The task remains available for manual runs.
+    value = '$true' if enabled else '$false'
+    script = (
+        f"$task = Get-ScheduledTask -TaskName '{TASK}'; "
+        f"$task.Triggers[0].Enabled = {value}; "
+        "Set-ScheduledTask -InputObject $task | Out-Null"
+    )
+    subprocess.run(['powershell.exe', '-NoProfile', '-NonInteractive', '-Command',
+                    '$ErrorActionPreference = "Stop"; ' + script], check=True)
+
+
 def windows_args():
     return ['--wf-tcp-out=80,443', '--wf-udp-out=443',
             '--lua-init=@lua/zapret-lib.lua', '--lua-init=@lua/zapret-antidpi.lua']
